@@ -1,5 +1,7 @@
 # Currículum Vitae - [Franco Agustin Malugani Ferreira]
 
+Mi CV [https://github.com/Sopinga/Cv-Franco-Malugani/blob/main/cv%20Franco%20Malugani.pdf]
+
 ## 👨‍💻 Perfil
 Desarrollador de software junior con conocimientos en programación y metodologías ágiles. Motivado por aprender nuevas tecnologías y aportar soluciones creativas. Comprometido con el trabajo en equipo y el crecimiento profesional continuo.
 
