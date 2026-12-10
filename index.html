@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es" data-phosphor="amber" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Franco Malugani | Analista Programador</title>
+  <meta name="description" content="Portfolio de Franco Malugani, estudiante de Analista Programador en la Universidad Católica del Uruguay: Python, C#, JavaScript, bases de datos y microcontroladores.">
+  <meta name="author" content="Franco Malugani">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Franco Malugani | Analista Programador">
+  <meta property="og:description" content="Portfolio interactivo con forma de monitor de tubo: proyectos, stack técnico y una terminal para curiosear.">
+  <meta property="og:image" content="assets/img/franco-color.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+</head>
+<body>
+
+<!-- Filtro SVG para la distorsión de tracking VHS -->
+<svg class="svg-defs" aria-hidden="true" focusable="false" width="0" height="0">
+  <filter id="vhs-warp" x="-4%" y="0%" width="108%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence id="warpNoise" type="fractalNoise" baseFrequency="0.0002 0.04" numOctaves="2" seed="3" result="noise"/>
+    <feColorMatrix in="noise" type="matrix" values="1 0 0 0 0  0 0 0 0 0.5  0 0 0 0 0  0 0 0 0 1" result="shift"/>
+    <feDisplacementMap id="warpMap" in="SourceGraphic" in2="shift" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<div class="room">
+  <div class="monitor is-off" id="monitor">
+
+    <div class="screen-bevel">
+      <div class="screen" id="screen">
+
+        <!-- Todo lo que "dibuja" el tubo: se enciende y se apaga -->
+        <div class="tube" id="tube">
+
+          <div class="boot" id="boot" hidden>
+            <pre class="boot-text" id="bootText" aria-hidden="true"></pre>
+            <button type="button" class="boot-skip" id="bootSkip" data-i18n="boot.skip">Esc o clic para saltar</button>
+          </div>
+
+          <div class="content" id="content">
+            <a class="skip-link" href="#inicio" data-i18n="a11y.skip">Ir al contenido</a>
+
+            <header class="topbar">
+              <a class="brand" href="#inicio" aria-label="Franco Malugani">
+                <span class="brand-mark">FM</span><span class="brand-name">franco_malugani</span>
+              </a>
+              <nav class="nav" aria-label="Secciones" data-i18n-attr="aria-label:nav.label">
+                <a href="#inicio" data-ch="1"><span class="nav-ch">1</span><span data-i18n="nav.home">inicio</span></a>
+                <a href="#sobre-mi" data-ch="2"><span class="nav-ch">2</span><span data-i18n="nav.about">sobre mí</span></a>
+                <a href="#stack" data-ch="3"><span class="nav-ch">3</span><span data-i18n="nav.stack">stack</span></a>
+                <a href="#proyectos" data-ch="4"><span class="nav-ch">4</span><span data-i18n="nav.projects">proyectos</span></a>
+                <a href="#terminal" data-ch="5"><span class="nav-ch">5</span><span data-i18n="nav.terminal">terminal</span></a>
+                <a href="#contacto" data-ch="6"><span class="nav-ch">6</span><span data-i18n="nav.contact">contacto</span></a>
+              </nav>
+              <div class="lang" role="group" aria-label="Idioma" data-i18n-attr="aria-label:lang.label">
+                <button type="button" data-lang="es" aria-pressed="true">ES</button>
+                <button type="button" data-lang="en" aria-pressed="false">EN</button>
+              </div>
+            </header>
+
+            <main>
+              <!-- CH 1 · INICIO -->
+              <section class="sec hero" id="inicio" data-ch="1" aria-labelledby="heroName">
+                <div class="hero-text">
+                  <p class="status"><span class="status-dot" aria-hidden="true"></span><span data-i18n="hero.status">Abierto a oportunidades</span></p>
+                  <p class="prompt-line" aria-hidden="true"><span class="path">C:\FRANCO&gt;</span> whoami</p>
+                  <h1 class="hero-name glitchable" id="heroName">
+                    <span class="hero-name-line" data-text="FRANCO">FRANCO</span>
+                    <span class="hero-name-line" data-text="MALUGANI">MALUGANI</span>
+                  </h1>
+                  <p class="hero-role"><span aria-hidden="true">&gt; </span><span id="roleText" data-i18n="hero.role0">Analista Programador en formación</span><span class="cursor" aria-hidden="true"></span></p>
+                  <p class="hero-tagline" data-i18n="hero.tagline">Del código al circuito.</p>
+                  <p class="hero-lead" data-i18n="hero.lead">Estudio Desarrollo de Software en la Universidad Católica del Uruguay. Programo en Python, C# y JavaScript, y me gusta llevar el software al mundo físico con microcontroladores.</p>
+                  <div class="hero-actions">
+                    <a class="btn btn-solid" href="#proyectos" data-i18n="hero.cta1">Ver proyectos</a>
+                    <a class="btn" href="#terminal" data-i18n="hero.cta2">Abrir la terminal</a>
+                  </div>
+                </div>
+
+                <figure class="win photo-win" id="photoWin">
+                  <figcaption class="win-bar">
+                    <span class="win-title">franco.img</span>
+                    <span class="win-meta" id="photoMeta">280×343</span>
+                  </figcaption>
+                  <div class="photo" id="photo" data-mode="phosphor">
+                    <img class="photo-ph" id="photoPh" src="assets/img/franco-amber.png" width="280" height="343" alt="Franco Malugani sonriendo bajo un paraguas azul y blanco, con el pulgar arriba, en un día de lluvia." data-i18n-attr="alt:photo.alt">
+                    <img class="photo-color" src="assets/img/franco-color.jpg" width="560" height="686" alt="" loading="lazy" aria-hidden="true">
+                    <div class="photo-static" aria-hidden="true"></div>
+                    <div class="photo-loader" aria-hidden="true"><span data-i18n="photo.loading">Cargando</span> <span id="photoPct">0</span>%</div>
+                  </div>
+                  <div class="photo-foot">
+                    <dl class="specs">
+                      <div><dt data-i18n="spec.program">Carrera</dt><dd data-i18n="spec.programV">Analista Programador, UCU</dd></div>
+                      <div><dt data-i18n="spec.semester">Semestre</dt><dd data-i18n="spec.semesterV">4.º en curso</dd></div>
+                      <div><dt data-i18n="spec.base">Base</dt><dd>Salto, Uruguay</dd></div>
+                    </dl>
+                    <button type="button" class="btn btn-small" id="photoToggle" aria-pressed="false" data-i18n="photo.toColor">Ver en color</button>
+                  </div>
+                </figure>
+              </section>
+
+              <!-- CH 2 · SOBRE MÍ -->
+              <section class="sec about" id="sobre-mi" data-ch="2" aria-labelledby="aboutTitle">
+                <h2 class="cmd" id="aboutTitle"><span class="path" aria-hidden="true">C:\FRANCO&gt;</span> <span data-i18n="about.cmd">sobre_mi</span></h2>
+                <p class="sec-lead" data-i18n="about.lead">Estoy en cuarto semestre de Desarrollo de Software.</p>
+
+                <div class="neofetch" aria-label="Ficha técnica" data-i18n-attr="aria-label:about.sheet">
+                  <pre class="neo-art" aria-hidden="true" id="neoArt"></pre>
+                  <div class="neo-info">
+                    <p class="neo-host">franco<span class="dim">@</span>malugani</p>
+                    <p class="neo-rule" aria-hidden="true">----------------</p>
+                    <dl class="neo-list" id="neoList"></dl>
+                    <div class="neo-swatches" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  </div>
+                </div>
+
+                <div class="about-grid">
+                  <div class="about-col">
+                    <h3 class="sub" data-i18n="about.eduTitle">Formación</h3>
+                    <ol class="edu" id="eduList"></ol>
+                  </div>
+                  <div class="about-col">
+                    <h3 class="sub" data-i18n="about.psTitle">Procesos en ejecución</h3>
+                    <div class="ps-wrap">
+                      <table class="ps">
+                        <thead><tr><th scope="col">PID</th><th scope="col" data-i18n="about.psProc">Proceso</th><th scope="col" data-i18n="about.psState">Estado</th></tr></thead>
+                        <tbody id="psBody"></tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- CH 3 · STACK (estilo setup de BIOS) -->
+              <section class="sec stack" id="stack" data-ch="3" aria-labelledby="stackTitle">
+                <h2 class="cmd" id="stackTitle"><span class="path" aria-hidden="true">C:\FRANCO&gt;</span> <span data-i18n="stack.cmd">stack</span></h2>
+                <p class="sec-lead" data-i18n="stack.lead">Las herramientas con las que trabajo.</p>
+
+                <div class="bios">
+                  <div class="bios-bar"><span>FM-BIOS Setup Utility</span><span data-i18n="stack.barRight">Stack técnico</span></div>
+                  <div class="bios-body">
+                    <div class="bios-list" id="biosList" role="listbox" tabindex="0" aria-label="Stack técnico" data-i18n-attr="aria-label:stack.barRight"></div>
+                    <aside class="bios-help" aria-live="polite">
+                      <h3 class="bios-help-title" data-i18n="stack.help">Ayuda del ítem</h3>
+                      <div id="biosHelp"></div>
+                    </aside>
+                  </div>
+                  <div class="bios-legend" data-i18n="stack.legend">↑↓ Mover · Enter Abrir proyecto</div>
+                </div>
+              </section>
+
+              <!-- CH 4 · PROYECTOS (estilo commander) -->
+              <section class="sec projects" id="proyectos" data-ch="4" aria-labelledby="projTitle">
+                <h2 class="cmd" id="projTitle"><span class="path" aria-hidden="true">C:\FRANCO&gt;</span> <span data-i18n="projects.cmd">proyectos</span></h2>
+                <p class="sec-lead" data-i18n="projects.lead">Proyectos académicos y propios.</p>
+
+                <div class="commander">
+                  <div class="cm-panel cm-files">
+                    <div class="cm-path">C:\FRANCO\PROYECTOS</div>
+                    <div class="cm-head" aria-hidden="true"><span data-i18n="projects.colName">Nombre</span><span data-i18n="projects.colYear">Año</span></div>
+                    <ul class="cm-list" id="cmList" role="listbox" tabindex="0" aria-label="Proyectos" data-i18n-attr="aria-label:nav.projects"></ul>
+                    <div class="cm-count" id="cmCount"></div>
+                  </div>
+                  <article class="cm-panel cm-view" id="cmView" aria-live="polite"></article>
+                  <div class="cm-keys" role="group" aria-label="Filtrar" data-i18n-attr="aria-label:projects.filterLabel" id="cmKeys">
+                    <button type="button" data-filter="all" aria-pressed="true"><kbd>F1</kbd><span data-i18n="projects.fAll">Todos</span></button>
+                    <button type="button" data-filter="software" aria-pressed="false"><kbd>F2</kbd><span>Software</span></button>
+                    <button type="button" data-filter="web" aria-pressed="false"><kbd>F3</kbd><span>Web</span></button>
+                    <button type="button" data-filter="hardware" aria-pressed="false"><kbd>F4</kbd><span>Hardware</span></button>
+                  </div>
+                </div>
+
+                <div class="wip" aria-labelledby="wipTitle">
+                  <h3 class="sub" id="wipTitle"><span class="path" aria-hidden="true">C:\FRANCO\EN_CURSO&gt;</span> <span data-i18n="wip.title">En desarrollo ahora</span></h3>
+                  <ul class="wip-list" id="wipList"></ul>
+                </div>
+              </section>
+
+              <!-- CH 5 · TERMINAL -->
+              <section class="sec term-sec" id="terminal" data-ch="5" aria-labelledby="termTitle">
+                <h2 class="cmd" id="termTitle"><span class="path" aria-hidden="true">C:\FRANCO&gt;</span> <span data-i18n="terminal.cmd">terminal</span></h2>
+                <p class="sec-lead" data-i18n="terminal.lead">Una terminal de verdad (bueno, casi).</p>
+
+                <div class="win term" id="term">
+                  <div class="win-bar"><span class="win-title">franco@fm-26: ~</span><span class="win-meta">FM-DOS 2.6</span></div>
+                  <div class="term-body" id="termBody">
+                    <div class="term-out" id="termOut" role="log" aria-live="polite"></div>
+                    <form class="term-line" id="termForm" autocomplete="off">
+                      <label class="term-ps1" for="termInput">franco@fm-26:~$</label>
+                      <input class="term-input" id="termInput" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" enterkeyhint="send" placeholder="escribí un comando" data-i18n-attr="placeholder:terminal.placeholder">
+                    </form>
+                  </div>
+                </div>
+                <div class="term-hints" id="termHints"><span data-i18n="terminal.try">Probá:</span></div>
+              </section>
+
+              <!-- CH 6 · CONTACTO -->
+              <section class="sec contact" id="contacto" data-ch="6" aria-labelledby="contactTitle">
+                <h2 class="cmd" id="contactTitle"><span class="path" aria-hidden="true">C:\FRANCO&gt;</span> <span data-i18n="contact.cmd">contacto</span></h2>
+                <p class="contact-big" data-i18n="contact.title">Mandame una señal.</p>
+                <p class="sec-lead" data-i18n="contact.lead">Busco oportunidades para crecer como desarrollador.</p>
+
+                <div class="dial">
+                  <p class="dial-cmd" aria-hidden="true"><span class="dim">ATDT</span> <span class="js-email">famalugani@gmail.com</span></p>
+                  <dl class="dial-list" id="contactList">
+                    <div class="dial-row">
+                      <dt data-i18n="contact.email">Correo</dt>
+                      <dd>
+                        <a class="dial-email js-email js-mailto" href="mailto:famalugani@gmail.com">famalugani@gmail.com</a>
+                        <span class="dial-actions">
+                          <button type="button" class="btn btn-small" id="copyEmail" data-i18n="contact.copy">Copiar</button>
+                          <a class="btn btn-small btn-solid js-mailto" href="mailto:famalugani@gmail.com" data-i18n="contact.write">Escribir</a>
+                        </span>
+                      </dd>
+                    </div>
+                    <div class="dial-row">
+                      <dt data-i18n="contact.location">Ubicación</dt>
+                      <dd>Salto, Uruguay <span class="dim">(GMT−3)</span></dd>
+                    </div>
+                    <div class="dial-row">
+                      <dt data-i18n="contact.languages">Idiomas</dt>
+                      <dd data-i18n="contact.languagesV">Español nativo, inglés B2, portugués básico</dd>
+                    </div>
+                  </dl>
+                  <p class="dial-status" id="dialStatus" aria-live="polite"></p>
+                </div>
+              </section>
+            </main>
+
+            <footer class="foot">
+              <p>© 2026 Franco Malugani. <span data-i18n="footer.made">Hecho con HTML, CSS y JavaScript, sin frameworks y con ayuda de IA.</span></p>
+              <p class="foot-actions">
+                <a href="#inicio" class="foot-link" data-i18n="contact.top">Volver al inicio</a>
+                <button type="button" class="foot-link" id="footPower" data-i18n="footer.off">Apagar el monitor</button>
+              </p>
+            </footer>
+          </div>
+
+          <!-- Capas del tubo y del VHS -->
+          <div class="fx fx-dim" aria-hidden="true"></div>
+          <div class="fx fx-scan" aria-hidden="true"></div>
+          <div class="fx fx-mask" aria-hidden="true"></div>
+          <div class="fx fx-roll" aria-hidden="true"></div>
+          <div class="fx fx-noise" aria-hidden="true"><i></i></div>
+          <div class="fx fx-flicker" aria-hidden="true"></div>
+          <div class="fx fx-track" id="fxTrack" aria-hidden="true"></div>
+          <div class="fx fx-head" aria-hidden="true"><i></i></div>
+          <canvas class="fx fx-rain" id="fxRain" aria-hidden="true"></canvas>
+          <div class="fx fx-flash" aria-hidden="true"></div>
+
+          <div class="osd" aria-hidden="true">
+            <div class="osd-ch" id="osdCh"></div>
+            <div class="osd-msg" id="osdMsg"></div>
+            <div class="osd-mode" id="osdMode">PLAY ▶</div>
+            <div class="osd-time"><span id="osdTime">0:00:00</span><span class="osd-date" id="osdDate"></span></div>
+          </div>
+        </div>
+
+        <!-- Vidrio, reflejos y el punto que queda al apagar -->
+        <div class="glass" aria-hidden="true"></div>
+        <div class="afterglow" aria-hidden="true"></div>
+
+        <div class="power-prompt" id="powerPrompt">
+          <button type="button" class="power-prompt-btn" id="powerPromptBtn">
+            <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 3v9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span data-i18n="power.prompt">Hacé clic o presioná una tecla para encender</span>
+          </button>
+          <div class="power-prompt-opts">
+            <button type="button" class="prompt-opt" id="promptSound" aria-pressed="true"><span data-i18n="power.sound">Sonido</span> <b id="promptSoundVal">SÍ</b></button>
+            <button type="button" class="prompt-opt" id="promptLang"><span data-i18n="lang.label">Idioma</span> <b id="promptLangVal">ES</b></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel frontal del monitor -->
+    <div class="controls" id="controls">
+      <div class="badge">
+        <span class="badge-brand">MALUGANI</span>
+        <span class="badge-model">FM-26 <span data-i18n="bezel.model">Monitor color</span></span>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="knob-wrap knob-bright">
+          <div class="knob" id="knobBright" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-label="Brillo" data-i18n-attr="aria-label:bezel.bright"><i></i></div>
+          <span class="ctrl-label" data-i18n="bezel.bright">Brillo</span>
+        </div>
+        <div class="knob-wrap">
+          <div class="knob" id="knobNoise" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55" aria-label="Ruido VHS" data-i18n-attr="aria-label:bezel.noiseLong"><i></i></div>
+          <span class="ctrl-label" data-i18n="bezel.noise">Ruido</span>
+        </div>
+
+        <div class="ph-switch-wrap">
+          <div class="ph-switch" role="radiogroup" aria-label="Color del fósforo" data-i18n-attr="aria-label:bezel.phosphor">
+            <button type="button" role="radio" data-ph="amber" aria-checked="true" title="Ámbar" data-i18n-attr="title:bezel.amber;aria-label:bezel.amber"><i></i></button>
+            <button type="button" role="radio" data-ph="green" aria-checked="false" title="Verde" data-i18n-attr="title:bezel.green;aria-label:bezel.green"><i></i></button>
+            <button type="button" role="radio" data-ph="white" aria-checked="false" title="Blanco" data-i18n-attr="title:bezel.white;aria-label:bezel.white"><i></i></button>
+          </div>
+          <span class="ctrl-label" data-i18n="bezel.phosphorShort">Fósforo</span>
+        </div>
+
+        <div class="hw-wrap">
+          <button type="button" class="hw-btn" id="degaussBtn" aria-label="Degauss"><span></span></button>
+          <span class="ctrl-label">Degauss</span>
+        </div>
+
+        <div class="hw-wrap">
+          <button type="button" class="hw-btn hw-sound" id="soundBtn" aria-pressed="true" aria-label="Sonido" data-i18n-attr="aria-label:bezel.sound">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="spk" d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="spk-on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="spk-off" d="M16.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+          <span class="ctrl-label" data-i18n="bezel.sound">Sonido</span>
+        </div>
+      </div>
+
+      <div class="power-group">
+        <span class="led" id="led" aria-hidden="true"></span>
+        <button type="button" class="power-btn" id="powerBtn" aria-label="Encender" data-i18n-attr="aria-label:bezel.powerOn">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/crt.js"></script>
+<script src="js/demos.js"></script>
+<script src="js/terminal.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
